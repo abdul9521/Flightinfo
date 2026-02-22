@@ -1,0 +1,40 @@
+﻿@model IEnumerable<global::Flight.Models.Flight>
+
+@{
+    ViewData["Title"] = "Flight List";
+}
+
+<div class="container mt-4">
+    <h2>Flight List</h2>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Add a Flight</a>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Flight Number</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FlightNumber</td>
+                    <td>@item.From</td>
+                    <td>@item.To</td>
+                    <td>@item.Date.ToShortDateString()</td>
+                    <td>@item.Price?.ToString("C")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" asp-route-slug="@item.Slug">Edit</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id" asp-route-slug="@item.Slug">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
